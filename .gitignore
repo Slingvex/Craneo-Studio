@@ -1,0 +1,24 @@
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Bytecode de Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Empaquetado temporal de PyInstaller (dist/ se publica a propósito)
+build/
+
+# Salidas de pruebas y temporales
+/tmp/
+*.log
+.pytest_cache/
+
+# Archivos del sistema y del editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
