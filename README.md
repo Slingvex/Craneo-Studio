@@ -1,5 +1,7 @@
 # Craneo Studio
 
+**Español** · [English](#english)
+
 Editor de imágenes de escritorio escrito en Python con **PyQt6** y **Pillow/numpy**.
 Interfaz oscura estilo Photoshop con capas, selecciones, retoque, vectores, texto,
 ajustes no destructivos y transformaciones libres.
@@ -88,5 +90,103 @@ done
 El resultado queda en `dist/CraneoStudio/`.
 
 ## Licencia
+
+[MIT](LICENSE) © 2026 Craneo
+
+---
+
+<a id="english"></a>
+
+# Craneo Studio (English)
+
+**English** · [Español](#craneo-studio)
+
+A desktop image editor written in Python with **PyQt6** and **Pillow/numpy**.
+Dark Photoshop-style interface with layers, selections, retouching, vectors, text,
+non-destructive adjustments and free transforms.
+
+![Icon](assets/icon.png)
+
+## Run the prebuilt program (Windows)
+
+The executable is an **`--onedir`** build: the `.exe` **needs the `_internal`
+folder that sits next to it**. Do not move the `.exe` out of its folder.
+
+1. Download the whole repository: green **Code → Download ZIP** button, or:
+   ```
+   git clone https://github.com/Slingvex/Craneo-Studio.git
+   ```
+2. Unzip and run:
+   ```
+   dist/CraneoStudio/CraneoStudio.exe
+   ```
+
+> Downloading only `CraneoStudio.exe` (right click → Save link as) **does not work**:
+> it fails with an `Error` dialog because the DLLs in the `_internal` folder are missing.
+
+There is no bundled binary for Linux/macOS: run it from source instead.
+
+## Run from source
+
+Requires **Python 3.12**.
+
+```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# Linux/macOS
+source .venv/bin/activate
+
+pip install -r requirements.txt
+python main.py
+```
+
+Dependencies: `PyQt6==6.9.1`, `Pillow>=10.4.0`, `numpy>=2.0.0`.
+
+## Main features
+
+- **Document and layers**: raster, vector, text and **adjustment** layers
+  (Levels, Brightness/Contrast, Hue/Saturation and point-based **RGB Curves**),
+  with masks, opacity, blend modes, groups and undo/redo history.
+- **Selections**: rectangular, elliptical, freehand, polygonal and **magnetic**
+  lasso, magic wand, quick masks and edge refinement.
+- **Retouching**: brush, pencil, eraser, clone stamp, patch, sponge, blur/sharpen,
+  dodge/burn and fill.
+- **Vectors**: shapes, pen tool and paths with live-editable fill and stroke.
+- **Text**: font, size, tracking and **arc text**, plus converting text into a mask.
+- **Transforms**: scale, rotate and free `Ctrl+T` with **Skew**, **Distort** and
+  **Perspective**.
+- **Gradients** (linear and radial), effects, export, and saving in the native
+  `.craneo` format with layers intact.
+
+## Properties panel
+
+The fourth tab of the right dock edits the selected layer live: adjustment
+parameters (including the midpoint of each Curves channel), shape fill and stroke,
+and text font/tracking/curve.
+
+## Tests
+
+The 9 suites cover 939 checks over the engine and the UI:
+
+```bash
+for t in test_smoke test_phase2 test_phase3 test_phase4 test_phase5 \
+         test_phase6 test_phase7 test_phase8 test_phase9; do
+  ./.venv/Scripts/python.exe -u tests/$t.py > /tmp/$t.log 2>&1
+  echo "$t EXIT:$? OK:$(grep -c '  ok' /tmp/$t.log)"
+done
+```
+
+## Build the executable
+
+```bash
+./.venv/Scripts/python.exe -m PyInstaller --onedir --windowed \
+  --icon=assets/icon.ico --name CraneoStudio \
+  --add-data "assets;assets" --noconfirm main.py
+```
+
+The result is placed in `dist/CraneoStudio/`.
+
+## License
 
 [MIT](LICENSE) © 2026 Craneo
