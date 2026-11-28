@@ -91,7 +91,7 @@ El resultado queda en `dist/CraneoStudio/`.
 
 ## Licencia
 
-[MIT](LICENSE) © 2026 Craneo
+[MIT](LICENSE) © 2026 Slingvex
 
 ---
 
@@ -189,4 +189,4 @@ The result is placed in `dist/CraneoStudio/`.
 
 ## License
 
-[MIT](LICENSE) © 2026 Craneo
+[MIT](LICENSE) © 2026 Slingvex
